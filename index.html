@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأربعون — رحلات كثيرة ووجهة واحدة</title>
+  <meta name="description" content="الأربعون النووية في ٤٢ تذكرة: اقرئي كل حديث، وافهمي معناه، واختمي تذكرتك لما تحفظيه.">
+  <!-- بنحدد الثيم قبل ما الصفحة ترسم، علشان ميحصلش وميض أبيض -->
+  <script>
+    try {
+      var t = localStorage.getItem("arbaeen-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem("arbaeen-lang");
+      if (l === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== اللودر ===== -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__track"><span class="loader__plane">✈</span></div>
+      <p class="loader__code mono">AR · 42</p>
+      <p class="loader__text" data-i18n="loading">جاري الصعود…</p>
+    </div>
+  </div>
+
+  <!-- ===== القائمة ===== -->
+  <header class="nav">
+    <a href="#top" class="logo"><span data-i18n="logo">الأربعون</span> <span class="plane">✈</span></a>
+    <nav>
+      <a href="#board" data-i18n="navJourneys">الرحلات</a>
+      <span class="nav__count js-count-label"></span>
+      <button class="nav__cert js-cert-open" type="button" data-i18n="navCert" hidden>شهادتك ✦</button>
+      <div class="toggles">
+        <button class="toggle-btn js-lang" type="button" aria-label="English">EN</button>
+        <button class="toggle-btn js-theme" type="button" aria-label="الوضع الليلي">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== الهيرو ===== -->
+    <section class="hero" id="top">
+
+      <!-- صورة الخلفية (باهتة) -->
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <!-- مسارات الطيران في الخلفية -->
+      <svg class="hero__routes" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path id="route1" d="M-40 640 Q 380 300 1240 420"/>
+        <path id="route2" d="M-40 260 Q 520 60 1240 180"/>
+        <path id="route3" d="M120 860 Q 640 420 1240 700"/>
+        <path id="route4" d="M-40 470 Q 600 520 1240 40"/>
+        <text><textPath href="#route1">✈<animate attributeName="startOffset" from="0%" to="100%" dur="26s" repeatCount="indefinite"/></textPath></text>
+        <text><textPath href="#route2">✈<animate attributeName="startOffset" from="0%" to="100%" dur="34s" begin="-12s" repeatCount="indefinite"/></textPath></text>
+        <text><textPath href="#route3">✈<animate attributeName="startOffset" from="0%" to="100%" dur="30s" begin="-20s" repeatCount="indefinite"/></textPath></text>
+        <text><textPath href="#route4">✈<animate attributeName="startOffset" from="0%" to="100%" dur="38s" begin="-6s" repeatCount="indefinite"/></textPath></text>
+      </svg>
+
+
+
+      <div class="hero__perf" aria-hidden="true">
+        <span class="hero__stub"><span class="lat">BOARDING PASS</span> · <span data-i18n="stub">تذكرة صعود</span></span>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker reveal" data-i18n="kicker">الأربعون النووية · الإمام النووي</p>
+        <h1 class="reveal" data-i18n-html="heroTitle">رحـلاتٌ كثيـرة<br>ووجهـةٌ واحـدة</h1>
+        <p class="hero__lead reveal" data-i18n="heroLead">٤٢ تذكرة… لكل واحدة وجهتها.</p>
+        <a href="#board" class="btn-dark reveal" data-i18n-html="heroCta">اختاري رحلتك <span>←</span></a>
+      </div>
+
+      <dl class="hero__fields reveal">
+        <div><dt data-i18n="fPassenger">الراكبة</dt><dd class="js-name-field"></dd></div>
+        <div><dt data-i18n="fJourneys">عدد الرحلات</dt><dd class="mono">42</dd></div>
+        <div><dt data-i18n="fDestination">الوجهة</dt><dd data-i18n="one">واحدة</dd></div>
+        <div><dt data-i18n="fGate">البوابة</dt><dd data-i18n="open">مفتوحة</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== ليه؟ ===== -->
+    <section class="why">
+      <div class="why__item" data-reveal>
+        <p class="label" data-i18n="why1Label">لماذا الأربعون؟</p>
+        <h2 data-i18n="why1Title">قليلة في عددها، جامعة في معناها.</h2>
+        <p data-i18n="why1Text">جمعها الإمام يحيى بن شرف النووي (ت ٦٧٦هـ)، واختار أحاديث كل واحد منها قاعدة عظيمة من قواعد الدين، والتزم أن تكون صحيحة.</p>
+      </div>
+      <div class="why__item" data-reveal style="--rd:.15s">
+        <p class="label" data-i18n="why2Label">لماذا التذاكر؟</p>
+        <h2 data-i18n="why2Title">هناك وجهاتٌ لا تُرى على الخريطة ولا تصلها الطائرات.</h2>
+        <p data-i18n="why2Text">الهدوء، والطمأنينة، والقرب… وكل حديثٍ هنا تذكرةٌ إلى واحدةٍ منها.</p>
+      </div>
+    </section>
+
+    <!-- ===== لوحة الرحلات ===== -->
+    <section class="board-wrap" id="board" data-reveal>
+      <div class="board">
+        <div class="board__head">
+          <span data-i18n="departures">✈ المغادرة · DEPARTURES</span>
+          <span class="board__tools">
+            <button class="board__reset js-reset" type="button" data-i18n="resetShort">↺ ابدئي من جديد</button>
+            <span class="mono js-clock"></span>
+          </span>
+        </div>
+        <!-- العناوين: نسخة لكل عمود (التانية بتظهر بس لما اللوحة تبقى عمودين) -->
+        <div class="board__heads">
+          <div class="row row--head" aria-hidden="true">
+            <span data-i18n="colFlight">الرحلة</span><span data-i18n="colRoute">المسار</span><span class="col-gate" data-i18n="colGate">البوابة</span><span data-i18n="colStatus">الحالة</span>
+          </div>
+          <div class="row row--head row--head-2" aria-hidden="true">
+            <span data-i18n="colFlight">الرحلة</span><span data-i18n="colRoute">المسار</span><span class="col-gate" data-i18n="colGate">البوابة</span><span data-i18n="colStatus">الحالة</span>
+          </div>
+        </div>
+        <div class="js-rows" role="list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" data-reveal>
+    <p data-i18n="footer">نصوص الأحاديث من متن الأربعين النووية للإمام النووي. الشروح ملخّصة ومبسّطة.</p>
+  </footer>
+
+  <!-- ===== التذكرة ===== -->
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ticket-title" hidden>
+    <div class="ticket">
+      <div class="ticket__main">
+        <div class="ticket__top">
+          <span data-i18n="boardingPass">تذكرة صعود</span>
+          <span class="mono js-t-code"></span>
+        </div>
+
+        <div class="ticket__route">
+          <div><p class="small" data-i18n="colFrom">من</p><p class="city js-t-from"></p></div>
+          <div class="route-line" aria-hidden="true"><span>✈</span></div>
+          <div class="to"><p class="small" data-i18n="colTo">إلى</p><p class="city city--to js-t-to"></p></div>
+        </div>
+
+        <div class="ticket__body">
+          <h3 id="ticket-title" class="ticket__title js-t-title"></h3>
+          <p class="ticket__text js-t-text"></p>
+          <p class="ticket__source js-t-source"></p>
+
+          <div class="ticket__sharh">
+            <p class="small" data-i18n="about">عن الرحلة</p>
+            <p class="js-t-sharh"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket__stub">
+        <div class="stub-info">
+          <p class="small" data-i18n="fPassenger">الراكبة</p>
+          <p class="stub-big js-t-name"></p>
+          <p class="small" data-i18n="fGate">البوابة</p>
+          <p class="stub-big mono js-t-gate"></p>
+        </div>
+
+        <div class="stamp-zone">
+          <span class="stamp-zone__hint" data-i18n="stampHere">مكان الختم</span>
+          <div class="stamp js-stamp" aria-hidden="true">
+            <span class="stamp__t" data-i18n="stamped">تم الحفظ</span>
+            <span class="stamp__c">✓</span>
+            <span class="stamp__d mono js-stamp-date"></span>
+          </div>
+        </div>
+
+        <button class="btn-save js-save" type="button"></button>
+        <div class="stub-nav">
+          <button class="js-prev" type="button" aria-label="السابق">→</button>
+          <button class="js-close btn-close" type="button" data-i18n="back">رجوع</button>
+          <button class="js-next" type="button" aria-label="التالي">←</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== الشهادة ===== -->
+  <div class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-title" hidden>
+    <div class="cert-wrap">
+      <article class="cert" id="cert">
+        <div class="cert__border">
+          <p class="cert__top"><span class="mono">AR · 42 / 42</span><span data-i18n="certBrand">الأربعون ✈</span></p>
+          <p class="cert__kicker" data-i18n="certKicker">شهادة إتمام</p>
+          <h2 id="cert-title" class="cert__lead" data-i18n="certLead">تشهد رحلة «الأربعون» بأنّ</h2>
+          <p class="cert__name js-cert-name"></p>
+          <label class="cert__ask js-cert-ask">
+            <span data-i18n="certAsk">اكتبي اسمك علشان يظهر على الشهادة</span>
+            <input class="js-cert-input" type="text" maxlength="24">
+          </label>
+          <p class="cert__body" data-i18n-html="certBody">أتمّت رحلة <b>الأربعين النووية</b> للإمام يحيى بن شرف النووي، <br>قراءةً وفهمًا وحفظًا… ٤٢ حديثًا، و٤٢ ختمًا.</p>
+          <div class="cert__foot">
+            <div><span class="small" data-i18n="arrival">تاريخ الوصول</span><b class="js-cert-date"></b></div>
+            <div class="cert__seal" aria-hidden="true"><span data-i18n-html="seal">تمّت<br>الرحلة</span></div>
+            <div><span class="small" data-i18n="fDestination">الوجهة</span><b data-i18n="one">واحدة</b></div>
+          </div>
+        </div>
+      </article>
+      <div class="cert-actions">
+        <button class="btn-dark js-cert-download" type="button" data-i18n="download">نزّلي الشهادة صورة ↓</button>
+        <button class="btn-ghost js-cert-print" type="button" data-i18n="print">اطبعيها</button>
+        <button class="btn-ghost js-reset" type="button" data-i18n="resetLong">↺ ابدئي رحلة جديدة</button>
+        <button class="btn-link js-cert-close" type="button" data-i18n="backSite">رجوع للموقع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== رسالة التأكيد قبل الريست ===== -->
+  <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="confirm__box">
+      <p class="confirm__icon" aria-hidden="true">↺</p>
+      <h3 id="confirm-title" data-i18n="confirmTitle">متأكدة إنك عايزة تبدئي من جديد؟</h3>
+      <p data-i18n="confirmText">هتتمسح كل الأختام، وكل الرحلات هترجع «متاحة».</p>
+      <div class="confirm__btns">
+        <button class="btn-dark js-confirm-yes" type="button" data-i18n="confirmYes">أيوه، ابدئي من جديد</button>
+        <button class="btn-ghost js-confirm-no" type="button" data-i18n="confirmNo">لا، رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
